@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "674712101603",
+    "project_id": "wellnessapp-56256",
+    "storage_bucket": "wellnessapp-56256.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:674712101603:android:d81c410b76e81ac84d9bd6",
+        "android_client_info": {
+          "package_name": "com.example.wellness_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "674712101603-2qhbprlhcuej9cfoq93gc1t6kcal0ngh.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDxYWGiEFOqRwMaD4A2TgC3H_9fBV6fUxA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "674712101603-2qhbprlhcuej9cfoq93gc1t6kcal0ngh.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

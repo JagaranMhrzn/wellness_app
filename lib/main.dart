@@ -1,0 +1,90 @@
+import 'dart:developer';
+
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
+import 'package:wellness_app/core/config/routes/route_generator.dart';
+import 'package:wellness_app/core/services/fcm_services.dart';
+import 'package:wellness_app/features/quotes/presentation/providers/quotes_provider.dart';
+
+import 'core/config/routes/route_name.dart';
+
+void main() async {
+  WidgetsBinding _ = WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
+  await FCMServices().initializeCloudMessaging();
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiProvider(
+      providers: [ChangeNotifierProvider(create: (ctx) => QuotesProvider())],
+      child: ScreenUtilInit(
+        designSize: const Size(360, 690),
+        minTextAdapt: true,
+        splitScreenMode: true,
+        builder: (_, Widget? child) {
+          return MaterialApp(
+            theme: ThemeData(
+              fontFamily: 'Poppins',
+              scaffoldBackgroundColor: Colors.black,
+              colorScheme: ColorScheme.dark(secondary: Color(0xFF262626)),
+              iconButtonTheme: IconButtonThemeData(
+                style: ButtonStyle(
+                  iconColor: WidgetStateProperty.all(Colors.white),
+                ),
+              ),
+              iconTheme: IconThemeData(color: Colors.white),
+              appBarTheme: AppBarTheme(
+                backgroundColor: Colors.black,
+                titleTextStyle: TextStyle(fontSize: 20, color: Colors.white),
+              ),
+              bottomSheetTheme: BottomSheetThemeData(
+                backgroundColor: Colors.black,
+                elevation: 3,
+              ),
+              inputDecorationTheme: const InputDecorationTheme(
+                filled: true,
+                fillColor: Color(0xFF1E1E1E),
+                border: OutlineInputBorder(
+                  borderSide: BorderSide.none,
+                  borderRadius: BorderRadius.all(Radius.circular(12)),
+                ),
+                hintStyle: TextStyle(color: Colors.grey),
+              ),
+              timePickerTheme: const TimePickerThemeData(
+                backgroundColor: Color(0xFF1E1E1E),
+                // hourMinuteTextColor: Colors.white,
+                hourMinuteTextColor: Color(0xFF1E1E1E),
+                hourMinuteColor: Colors.grey,
+                dayPeriodTextColor: Colors.white70,
+                dialBackgroundColor: Colors.black,
+                dialHandColor: Colors.white,
+                dialTextColor: Colors.white,
+                entryModeIconColor: Colors.white,
+                helpTextStyle: TextStyle(color: Colors.white),
+
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(24)),
+                ),
+              ),
+              textTheme: const TextTheme(
+                bodyMedium: TextStyle(color: Colors.white),
+              ),
+              hoverColor: Colors.transparent,
+            ),
+            title: 'Well',
+            initialRoute: RouteName.signInScreenRoute,
+            routes: RouteGenerator.routes,
+            debugShowCheckedModeBanner: false,
+          );
+        },
+      ),
+    );
+  }
+}
