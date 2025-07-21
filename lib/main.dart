@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -9,11 +10,25 @@ import 'package:wellness_app/core/services/fcm_services.dart';
 import 'package:wellness_app/features/quotes/presentation/providers/quotes_provider.dart';
 
 import 'core/config/routes/route_name.dart';
+import 'core/services/notification_service.dart';
+
+@pragma('vm:entry-point')
+Future<void> firebaseBackgroundMessagingHandler(RemoteMessage message) async {
+  log("firebaseBackgroundMessagingHandler main: $message");
+  await Firebase.initializeApp();
+  NotificationService().initializeLocalNotifications();
+  NotificationService().showNotification(message: message);
+}
 
 void main() async {
   WidgetsBinding _ = WidgetsFlutterBinding.ensureInitialized();
+  final FCMServices fcmServices = FCMServices();
   await Firebase.initializeApp();
-  await FCMServices().initializeCloudMessaging();
+  NotificationService().initializeLocalNotifications();
+  await fcmServices.initializeCloudMessaging();
+  fcmServices.listenFCMMessage(firebaseBackgroundMessagingHandler);
+  String? fcmToken = await fcmServices.getFCMToken();
+  log("fcm token: $fcmToken");
   runApp(const MyApp());
 }
 
@@ -80,7 +95,7 @@ class MyApp extends StatelessWidget {
             ),
             title: 'Well',
             initialRoute: RouteName.signInScreenRoute,
-            routes: RouteGenerator.routes,
+            onGenerateRoute: RouteGenerator.generateRoutes,
             debugShowCheckedModeBanner: false,
           );
         },

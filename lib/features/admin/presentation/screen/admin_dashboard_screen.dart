@@ -1,17 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:wellness_app/common/widget/svg_assets_widget.dart';
 import 'package:wellness_app/core/constants/assets_source.dart';
 import 'package:wellness_app/core/constants/default_values.dart';
+import 'package:wellness_app/core/services/firestore_service.dart';
 import 'package:wellness_app/core/utils/extension/widget_extension.dart';
 
-import '../../../../common/widget/action_button.dart';
 import '../../../../core/config/routes/route_name.dart';
 import '../widget/admin_dashboard_item_widget.dart';
 
-class AdminDashboardScreen extends StatelessWidget {
+class AdminDashboardScreen extends StatefulWidget {
   const AdminDashboardScreen({super.key});
 
+  @override
+  State<AdminDashboardScreen> createState() => _AdminDashboardScreenState();
+}
+
+class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -67,27 +71,30 @@ class AdminDashboardScreen extends StatelessWidget {
 }
 
 class TotalUsersCard extends StatefulWidget {
+  const TotalUsersCard({super.key});
+
   @override
   _TotalUsersCardState createState() => _TotalUsersCardState();
 }
 
 class _TotalUsersCardState extends State<TotalUsersCard> {
-  int userCount = 0;
+  bool _isLoading = false;
+  List<Map<String, dynamic>> _allUsers = [];
+
+  void _getAllUsers() async {
+    setState(() {
+      _isLoading = true;
+    });
+    _allUsers = await FireStoreService().getUserData();
+    setState(() {
+      _isLoading = false;
+    });
+  }
 
   @override
   void initState() {
     super.initState();
-    fetchUserCount();
-  }
-
-  Future<void> fetchUserCount() async {
-    // Firebase Auth doesn't directly provide a user list.
-    // You usually get user count from Firebase Admin SDK via cloud functions.
-    // For now, this is a placeholder:
-    setState(() {
-      userCount =
-          1488888; // Replace with real count from a backend API or Firestore collection
-    });
+    _getAllUsers();
   }
 
   @override
@@ -114,19 +121,25 @@ class _TotalUsersCardState extends State<TotalUsersCard> {
                   style: TextStyle(color: Colors.white70, fontSize: 18),
                 ),
                 SizedBox(height: 8),
-                Text(
-                  '$userCount',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 32,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+                _isLoading
+                    ? const Center(child: CircularProgressIndicator())
+                    : Text(
+                        '${_allUsers.length}',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 32,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
               ],
             ),
           ],
         ),
       ),
-    );
+    ).onTap(() {
+      Navigator.of(
+        context,
+      ).pushNamed(RouteName.userListScreenRoute, arguments: _allUsers);
+    });
   }
 }
