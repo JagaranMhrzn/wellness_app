@@ -1,7 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:provider/provider.dart';
 import 'package:wellness_app/core/config/routes/route_name.dart';
+import 'package:wellness_app/features/theme/theme_provider.dart';
 import '../../../../common/widget/social_auth_button.dart';
 import '../../../../core/services/auth_service.dart';
 import '../../../../core/services/firestore_service.dart';
@@ -229,6 +231,20 @@ class _SignInScreenState extends State<SignInScreen> {
                           },
                           child: const Text(
                             "Don't have an account? Create an account",
+                            style: TextStyle(color: Colors.white),
+                          ),
+                        ),
+                      ),
+
+
+                      Center(
+                        child: TextButton(
+                          onPressed: () {
+                            //context.read<ThemeProvider>().toggleTheme();
+                            Provider.of<ThemeProvider>(context, listen: false).toggleTheme();
+                          },
+                          child: const Text(
+                            "Toggle Theme",
                             style: TextStyle(color: Colors.white),
                           ),
                         ),
